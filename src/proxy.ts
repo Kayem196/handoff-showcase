@@ -27,14 +27,14 @@ import { verifyAdminAccess } from "@/lib/auth/admin-access";
  * escaping already defends against structurally (no
  * `dangerouslySetInnerHTML` anywhere in this codebase).
  */
-const ADMIN_HOSTNAME = "admin.gethandoff.uk";
+const ADMIN_HOSTNAME = "admin.example.com";
 
 /**
- * Every response this proxy issues for admin.gethandoff.uk must be
+ * Every response this proxy issues for admin.example.com must be
  * uncacheable, full stop - a caching layer (Cloudflare's edge, an
  * intermediate proxy, even the browser) serving a stale copy of a
  * security-relevant redirect/403/404 here is a real access-control bug, not
- * a performance nit. Live-observed: a request to admin.gethandoff.uk/
+ * a performance nit. Live-observed: a request to admin.example.com/
  * came back 200 with no Content-Security-Policy header at all - since this
  * file sets that header on every single code path below (the only place in
  * the app that does), its absence proves this code never ran for that
@@ -51,12 +51,12 @@ function noStore(response: NextResponse): NextResponse {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // request.nextUrl.hostname alone is NOT reliable here - live-observed via
-  // a real browser session against production: hitting admin.gethandoff.uk/
+  // a real browser session against production: hitting admin.example.com/
   // rendered the ordinary customer dashboard directly (200, followed by its
   // own /api/chat/history, /api/notifications calls) instead of redirecting
   // to /admin, meaning the ADMIN_HOSTNAME comparison below was silently
   // failing for genuine Cloudflare-proxied traffic even though the browser's
-  // address bar correctly showed admin.gethandoff.uk. Azure Container Apps'
+  // address bar correctly showed admin.example.com. Azure Container Apps'
   // ingress, terminating multiple SNI-bound custom domains on one container,
   // can present the container's own default hostname as the effective Host
   // internally while preserving the true original hostname only in
@@ -69,7 +69,7 @@ export async function proxy(request: NextRequest) {
   const hostname = forwardedHost || request.nextUrl.hostname;
   const isAdminHost = hostname === ADMIN_HOSTNAME;
 
-  // admin.gethandoff.uk is the same deployment as the main app, gated by
+  // admin.example.com is the same deployment as the main app, gated by
   // PATH (below), not by hostname - so its bare root would otherwise fall
   // through to the ordinary app root page's own login/dashboard redirect,
   // which is confusing on a subdomain whose entire purpose is the internal
@@ -87,8 +87,8 @@ export async function proxy(request: NextRequest) {
   const isAdminRoute =
     (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) && pathname !== "/api/admin/tickets/inbound";
 
-  // admin.gethandoff.uk is the ONLY hostname the internal console is ever
-  // reachable from - hit from anywhere else (app.gethandoff.uk included),
+  // admin.example.com is the ONLY hostname the internal console is ever
+  // reachable from - hit from anywhere else (app.example.com included),
   // it 404s before the Access JWT check even runs, same as if the route
   // didn't exist there at all. Deliberately 404, not 403: a 403 would
   // confirm to the customer-facing domain that an internal admin console

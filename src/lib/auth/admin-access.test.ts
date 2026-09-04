@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Unit test, not integration - there's no real Cloudflare Access to verify
-// against yet (Access application + admin.gethandoff.uk are dashboard setup,
+// against yet (Access application + admin.example.com are dashboard setup,
 // not code). Mocks jose itself so this exercises OUR logic (env
 // misconfiguration, missing header, allowlist matching, fail-closed on a
 // verify error) rather than jose's own JWT-verification correctness.
@@ -31,7 +31,7 @@ afterEach(() => {
 function requestWithToken(token: string | null) {
   const headers = new Headers();
   if (token) headers.set("Cf-Access-Jwt-Assertion", token);
-  return new Request("https://admin.gethandoff.uk/admin", { headers });
+  return new Request("https://admin.example.com/admin", { headers });
 }
 
 describe("verifyAdminAccess", () => {

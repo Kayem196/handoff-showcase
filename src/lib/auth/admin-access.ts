@@ -3,7 +3,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 /**
  * Verifies the internal staff admin console's real access boundary.
  *
- * Cloudflare Access gates admin.gethandoff.uk, but it only protects requests
+ * Cloudflare Access gates admin.example.com, but it only protects requests
  * that actually arrive over that hostname - this app's Container App origin
  * has no other restriction on it (see auth.ts's own note that it deploys
  * behind Azure's reverse proxy, not Vercel), so hitting /admin on the
