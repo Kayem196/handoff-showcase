@@ -1,13 +1,16 @@
 # Handoff — Code Showcase
 
-[Handoff](https://gethandoff.uk) is a production SaaS app that gives small businesses
-an AI IT assistant ("Axon") for day-to-day Microsoft 365 administration — onboarding
-and offboarding staff, access reviews, licence reporting, security checks, and more —
-aimed at non-technical business owners who don't have an in-house IT team.
+[Handoff](https://gethandoff.uk) is a Microsoft 365 administration app that gives small
+businesses an AI IT assistant ("Axon") for day-to-day work — onboarding and offboarding
+staff, access reviews, licence reporting, security checks, and more — aimed at
+non-technical business owners who don't have an in-house IT team.
+
+**Status:** feature-complete, not yet launched. There is a hosted version (deployed, but
+not yet open to the public) and a self-hosted version. It has no users yet.
 
 This repo is **not the full application**. It's a curated set of files pulled from the
-live, private production codebase to demonstrate real engineering work — architecture,
-security reasoning, and production debugging — without exposing the product's business
+private Handoff codebase to demonstrate real engineering work — architecture, security
+reasoning, and debugging against a real deployment — without exposing the product's business
 logic, pricing, or infrastructure secrets. Most of the app (the AI assistant's tool
 definitions and prompt, billing, the hire/leaver signal-detection engine, internal ops
 docs) stays private, either because it's the product's actual IP or because it's
@@ -16,8 +19,9 @@ operational detail that shouldn't be public regardless.
 ## Stack
 
 Next.js (App Router) · TypeScript · Prisma · PostgreSQL (with row-level security) ·
-NextAuth (credentials + Microsoft Entra ID) · Anthropic Claude · Azure Container Apps ·
-Cloudflare (edge/proxy) · Stripe (billing, not included here) · Vitest
+NextAuth (credentials + Microsoft Entra ID) · Anthropic Claude · Azure Container Apps
+(hosted version) · Docker (self-hosted version) · Cloudflare (edge/proxy) ·
+Stripe (billing, not included here) · Vitest
 
 ## What's in here, and why
 
@@ -44,8 +48,9 @@ Cloudflare (edge/proxy) · Stripe (billing, not included here) · Vitest
 - **`src/components/`** — a few representative UI components.
 
 Most files carry inline comments explaining *why*, not just what — several document
-real production incidents ("found live...") and the reasoning behind the fix, which
-felt more honest to leave in than to write sanitized versions after the fact.
+real bugs found while running the hosted deployment before launch ("found live...",
+"against production" refers to that deployment) and the reasoning behind each fix,
+which felt more honest to leave in than to write sanitized versions after the fact.
 
 ## What's deliberately not here
 
@@ -53,8 +58,8 @@ felt more honest to leave in than to write sanitized versions after the fact.
 - Billing/Stripe integration and pricing logic
 - The hire-signal / leaver-signal detection engine (the product's core differentiator)
 - Internal ops docs (secret rotation policy, incident runbook, production checklist)
-- Anything containing real customer data, credentials, or infrastructure identifiers
+- Anything containing real tenant data, credentials, or infrastructure identifiers
 
-This is a portfolio excerpt from a real, private production codebase — not a runnable
+This is a portfolio excerpt from the real, private Handoff codebase — not a runnable
 standalone project. Import paths (`@/lib/...`) match the original monorepo and won't
 resolve outside it.
